@@ -32,22 +32,21 @@ public class Main {
 
     }
 
-    public static List<Integer> multiplyer() {
+    public static Long multiplyer() {
         List<Integer> nums = fileReader("numbers.txt");
         //iteration
-        List<Integer> ans = nums.stream()
+        Long ans = nums.stream()
             .collect(Collectors.groupingBy(Function.identity(), Collectors.counting())).entrySet().stream()
-            .sorted(Map.Entry.<Integer, Long>comparingByKey().reversed())
+            .sorted(Map.Entry.<Integer, Long>comparingByValue().reversed())
             .limit(3)
-            .map(Map.Entry::getKey)
-            .toList();
-            // .reduce(1l, (a,b) -> a*b);
+            .mapToLong(Map.Entry::getKey)
+            .reduce(1l, (a,b) -> a*b);
 
 
         return ans;
     }
     public static void main(String[] args) {
-        List<Integer> num = multiplyer();
+        Long num = multiplyer();
 
         System.out.println("Multiply: " + num);
     }
