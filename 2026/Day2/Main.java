@@ -1,30 +1,46 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-    public String waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
+    static String waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
 
-    public static List<String> fileReader (String fileName) {
-        List<String> numbers = new ArrayList<String>();
+    // reading the program from a file
+    public static String fileReader(String fileName) {
+        String str = "";
         File file = new File(fileName);
-        try(Scanner scanner = new Scanner(file)) {
+        try (Scanner scanner = new Scanner(file)) {
             while (scanner.hasNext()) {
                 if (scanner.hasNext()) {
-                    numbers.add(scanner.next());
-                }else {
+                    str += scanner.next();
+                } else {
                     scanner.next();
                 }
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error: " + e.getLocalizedMessage());
         }
-        return numbers;
+        return str;
     }
+
+    // counting the steps encounted from the waypoint and program
+    public static Integer countSteps() {
+        int steps = 0;
+        String prog = fileReader("program.txt");
+
+        int j = 0;
+        for (int i = 0; j < prog.length(); i++) {
+            steps+= i;
+            if (prog.charAt(j) == waypoints.charAt(i)) {
+                j++;
+            }
+        }
+        return steps;
+    }
+
     public static void main(String[] args) {
-        System.out.println(fileReader("program.txt"));
+
+        System.out.println(countSteps());
     }
 
 }
