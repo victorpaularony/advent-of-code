@@ -1,16 +1,19 @@
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class Main {
+    public String waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
 
-    public static List<Integer> fileReader (String fileName) {
-        List<Integer> numbers = new ArrayList<Integer>();
-        try(Scanner scanner = new Scanner(fileName)) {
+    public static List<String> fileReader (String fileName) {
+        List<String> numbers = new ArrayList<String>();
+        File file = new File(fileName);
+        try(Scanner scanner = new Scanner(file)) {
             while (scanner.hasNext()) {
-                if (scanner.hasNextInt()) {
-                    numbers.add(scanner.nextInt());
+                if (scanner.hasNext()) {
+                    numbers.add(scanner.next());
                 }else {
                     scanner.next();
                 }
@@ -21,7 +24,7 @@ public class Main {
         return numbers;
     }
     public static void main(String[] args) {
-        
+        System.out.println(fileReader("program.txt"));
     }
 
 }
