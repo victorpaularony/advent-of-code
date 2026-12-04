@@ -7,20 +7,16 @@ public class Main {
 
     // reading the program from a file
     public static String fileReader(String fileName) {
-        String str = "";
+        StringBuilder str = new StringBuilder();
         File file = new File(fileName);
         try (Scanner scanner = new Scanner(file)) {
             while (scanner.hasNext()) {
-                if (scanner.hasNext()) {
-                    str += scanner.next();
-                } else {
-                    scanner.next();
-                }
+                    str.append(scanner.next());
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error: " + e.getLocalizedMessage());
         }
-        return str;
+        return str.toString();
     }
 
     // counting the steps encounted from the waypoint and program
@@ -31,9 +27,13 @@ public class Main {
         int j = 0;
         for (int i = 0; j < prog.length(); i++) {
             steps+= i;
-            if (prog.charAt(j) == waypoints.charAt(i)) {
-                j++;
-            }
+            
+
+
+
+
+
+            
         }
         return steps;
     }
