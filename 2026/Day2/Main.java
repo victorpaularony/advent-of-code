@@ -3,7 +3,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class Main {
-    static String waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
+    static String waypoints = "roygbv";
 
     // reading the program from a file
     public static String fileReader(String fileName) {
@@ -25,15 +25,24 @@ public class Main {
         String prog = fileReader("program.txt");
 
         int j = 0;
-        for (int i = 0; j < prog.length(); i++) {
-            steps+= i;
-            
+        for (int i = 0; i < prog.length(); i++) {
+            //find the index of the next position
+            int nxt = waypoints.indexOf(prog.charAt(i));
 
+            //calculate the distance
+            int dist = (nxt - (j%6) + 6)%6;
 
+            //if distance is 0, move a full cycle
+            if (dist == 0) {
+                dist = 6;
+            }
 
+            //update total dist
+            steps += dist;
 
-
-            
+            //update the position
+            j += dist;
+          
         }
         return steps;
     }
