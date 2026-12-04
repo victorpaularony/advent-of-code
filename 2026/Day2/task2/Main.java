@@ -37,8 +37,32 @@ public class Main {
         for(char c: lst) res.append(c);
         return res.toString();  
     }
+
+    //get the distance of the longest path now 
+    public static Integer getDistance(){
+        int step = 0;
+        int dist = 0;
+        String ord = "roygbv";
+        String prg = reArrage();
+
+        for (int i = 0; i < prg.length(); i++) {
+            int nxt = ord.indexOf(prg.charAt(i));
+            int post = (nxt - (dist%6) + 6) %6;
+
+            if (post == 0) {
+                post = 6;
+            }
+            step += post;
+
+            dist += post;
+            
+        }
+        return step;
+
+    }
     public static void main(String[] args) {
         System.out.println(reArrage());
+        System.out.println(getDistance());
     }
 
 }
